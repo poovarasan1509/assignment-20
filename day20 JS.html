@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my task</title>
+</head>
+<body>
+    <h1>java script synchonous and asynchonous task assignment</h1>
+
+    
+    <script>
+        console.log("......TASK1 print hello words after 3 seconds......");
+
+        setTimeout(function(){
+            console.log("hello words");
+        },3000);
+
+    </script>
+
+    
+    <script>
+        console.log("........TASK 2 countdown from 5 to 1 using multiple setTimeout calls......");
+
+    setTimeout(() =>{
+        console.log(5);
+      },1000);
+
+      setTimeout(() =>{
+        console.log(4);
+      },2000);
+
+      setTimeout(() =>{
+        console.log(3);
+      },3000);
+
+      setTimeout(() =>{
+        console.log(2);
+      },4000);
+
+      setTimeout(() =>{
+        console.log();
+      },5000);
+    
+    </script>
+
+    <script>
+        console.log("...........TASK 3 LOADING AFTER 2 SECOND LOG LOADED.....");
+
+        Function loaddata(){
+            console.log("loadind...");
+
+            setTimeout(() =>{
+                console.log("loaded");
+            }, 2000);
+        }
+        loaddata();
+    </script>
+
+    <script>
+        console.log(".........TASK4 use settimeout inside a loop and fix it using let.......");
+
+        for (let i=1; i<=5; i++){
+            setTimeout(() => {
+                console.log(i);
+                
+            }, 1000);
+        }
+    </script>
+
+    <script>
+        console.log("........TASK 5 cancel a set timeout using clear timeout.....");
+
+        let timer = setTimeout(() =>{
+            console.log("hello wordls");
+        }, 3000);
+        cleartimeout(timer);
+
+        console.log("timer cancelled");
+    </script>
+
+    <script>
+
+        console.log("........SETINTERVAL TASKS........");
+
+        console.log("........TASK 1 print hello every one second.......");
+
+         setInterval(function(){
+            console .log("hello");
+         } , 1000);
+
+    </script>
+      
+
+      <script
+      >
+        console.log("TASK 2 digital clock print current time every seconds........");
+
+        setInterval(() {
+            let time =  new Date();
+            console .log(time.toLocaleTimeString());
+        }, 1000);
+
+      </script>
+
+      <script>
+
+        console.log("TASK 3 print numbers form 1 to 5 then stop......");
+
+        let num = 1;
+        let interval = setInterval(function(){
+            console.log(num);
+            num++;
+
+            if (num > 5){
+                clearInterval(interval);
+            }
+        } , 1000);
+
+      </script>
+
+
+<script>
+
+    console.log("TASK 4 COUNTER increases every second and stops at 10........");
+
+    let count = 0;
+    let interval1 = setInterval(function(){
+        count++;
+
+        console.log(count);
+
+        if(count === 10){
+            clearInterval(interval);
+        }
+      } , 1000);
+
+</script>
+
+
+<script>
+
+    console.log(" TASK 5 start an interval and stop it after 5 seconds......");
+
+    let interval2 = setInterval(function(){
+        console.log("hello words");
+
+       } , 1000);
+
+        setTimeout(function(){
+        clearInterval(interval)
+
+        console.log("interval stopped")
+         } , 5000 );
+
+    </script>
+
+
+     <script>
+        console.log("..........CALLBACK FUNCTION.........");
+
+        console.log(" TASK 1 CALCULATE() ADDITION USING CALLBACK........");
+
+        function calculate(a , b , callback){
+            callback(a , b);  
+        }
+
+        function add(x , y){
+            console.log("addition:", x + y);
+        }
+
+        calculate(10 , 20 , add);
+     </script>
+
+
+     <script>
+        console.log("TASK 2 greet user() function... using welcome message....");
+         
+        function greetUser(name, callback){
+            callback(name);
+        }
+
+        function welcome(name){
+            console.log("welcome" + name);
+        }
+
+        greetUser("poovarasn", welcome);
+
+     </script>
+
+     <script>
+        console.log("TASK 3 process Array() using double each element.......");
+
+        function processArray(arr, callback){
+            let result = callback(arr);
+            console.log(result);
+        }
+
+        function doubleArray(arr){
+            return arr.map(num => num * 2);
+        }
+
+        processArray([1 , 2 , 3 , 4 , 5],doubleArray);
+
+     </script>
+
+
+     <script>
+        console.log("TASK 4 FINDnumber() function using find first even numbers");
+
+        function findNumber(arr, callback){
+            let result = callback(arr);
+            console.log(result);
+         }
+
+        function findEven(arr){
+            return arr.find(num => num % 2 === 0);
+           }
+
+         findNumber([1 , 3 , 5 , 8 , 10], findEven);
+
+     </script>
+
+     <script>
+        console.log("TASK 5 REMOVE NEGATIVE() function using the remove negative value.....");
+
+        function removeNegative(arr , callback){
+            let result = callback(arr);
+            console.log(result);
+         }
+
+         functionremoveNegative(arr){
+            return arr.filter(num => num >= 0);
+         }
+         
+         removeNegative([10 , -12 , -15 , 20 , -23 , 30], removeNegatives);
+
+     </script>
+
+
+      <script>
+        console.log("TASK 6 CHECK eligibility() function and using voting eligibility.........");
+
+        function checkEligibility(age, callback){
+               callback(age);
+        }
+        function vote(age){
+
+            if (age >= 18){
+                console.log("eligible to vote");
+              }
+
+            else{
+                console.log("not eligible to vote");
+            }
+        }
+        checkEligibility(20 , vote);
+
+      </script>
+
+
+
+
+</body>
+</html>
+
